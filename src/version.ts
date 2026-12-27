@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.0.1';
+export const APP_VERSION = '1.0.2';
 export const APP_NAME = 'MediPics';
 export const APP_DOMAIN = 'medipics.mrgoldsmitt.work';
 
@@ -11,6 +11,17 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.0.2',
+    date: '2026-12-27',
+    title: 'Fließende Swipe-Geste für die Seitenleiste',
+    tag: 'Feature',
+    changes: [
+      'Edge-Swipe am linken Bildschirmrand (32 px): Die mobile Seitenleiste lässt sich nun flüssig mit dem Finger direkt auf- und zuziehen.',
+      'GPU-beschleunigte Nachführung (translate3d) inkl. synchroner Backdrop-Transparenz sowie positions- und geschwindigkeitsbasiertem Einrasten.',
+      'Vertikales Scrollen sowie Range-Slider in der Seitenleiste bleiben vollständig ungestört.',
+    ],
+  },
   {
     version: '1.0.1',
     date: '2026-12-27',

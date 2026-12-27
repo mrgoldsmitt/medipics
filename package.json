@@ -1,7 +1,7 @@
 {
   "name": "medipics",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "MediPics — Medizinischer Bild- & 3D-Viewer (PWA, E2EE Cloud-Tresor auf Cloudflare)",
   "scripts": {

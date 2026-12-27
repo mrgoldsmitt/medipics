@@ -4,7 +4,7 @@
  * with AES-256-GCM by the browser. The server never sees plaintext medical data.
  */
 
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB per encrypted blob
 const SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
 const SERVER_PBKDF2_ITERATIONS = 100_000;

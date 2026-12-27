@@ -299,6 +299,130 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// Fluid fingertip-tracked edge swipe gesture for mobile drawer
+(() => {
+  const EDGE_ZONE_PX = 32;
+  const INTENT_LOCK_PX = 6;
+  const SNAP_OPEN_RATIO = 0.38;
+  const VELOCITY_THRESHOLD = 0.35; // px/ms
+
+  let tracking = false;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let startOpen = false;
+  let lastX = 0;
+  let lastTime = 0;
+  let velocity = 0;
+  let currentProgress = 0;
+  let drawerWidth = 300;
+
+  const isDialogOpen = () => Boolean(document.querySelector('dialog[open]'));
+
+  const isInteractiveControl = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return false;
+    return Boolean(target.closest('input[type="range"], select, textarea'));
+  };
+
+  const applyDragProgress = (progress: number) => {
+    const p = Math.max(0, Math.min(1, progress));
+    currentProgress = p;
+    sidebar.style.transform = `translate3d(${(p - 1) * 100}%, 0, 0)`;
+    sidebarBackdrop.style.opacity = String(p);
+  };
+
+  const clearDragStyles = () => {
+    sidebar.classList.remove('is-dragging');
+    sidebarBackdrop.classList.remove('is-dragging');
+    sidebar.style.transform = '';
+    sidebarBackdrop.style.opacity = '';
+  };
+
+  document.addEventListener(
+    'touchstart',
+    (e) => {
+      if (desktopMq.matches || e.touches.length !== 1 || isDialogOpen()) return;
+      const touch = e.touches[0];
+      const isOpen = sidebar.classList.contains('open');
+
+      if (!isOpen) {
+        if (touch.clientX > EDGE_ZONE_PX) return;
+      } else {
+        if (isInteractiveControl(e.target)) return;
+      }
+
+      tracking = true;
+      dragging = false;
+      startOpen = isOpen;
+      startX = touch.clientX;
+      startY = touch.clientY;
+      lastX = touch.clientX;
+      lastTime = performance.now();
+      velocity = 0;
+      drawerWidth = Math.max(1, sidebar.getBoundingClientRect().width);
+      currentProgress = isOpen ? 1 : 0;
+    },
+    { passive: true, capture: true }
+  );
+
+  document.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!tracking || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      const dx = touch.clientX - startX;
+      const dy = touch.clientY - startY;
+
+      if (!dragging) {
+        if (Math.abs(dx) < INTENT_LOCK_PX && Math.abs(dy) < INTENT_LOCK_PX) return;
+        // Cancel if user intends vertical scrolling or wrong horizontal direction
+        if (Math.abs(dy) > Math.abs(dx) || (!startOpen && dx <= 0) || (startOpen && dx >= 0)) {
+          tracking = false;
+          return;
+        }
+        dragging = true;
+        sidebar.classList.add('is-dragging');
+        sidebarBackdrop.classList.add('is-dragging');
+      }
+
+      if (e.cancelable) e.preventDefault();
+
+      const now = performance.now();
+      const dt = Math.max(1, now - lastTime);
+      velocity = (touch.clientX - lastX) / dt;
+      lastX = touch.clientX;
+      lastTime = now;
+
+      const base = startOpen ? drawerWidth : 0;
+      applyDragProgress((base + dx) / drawerWidth);
+    },
+    { passive: false, capture: true }
+  );
+
+  const finishGesture = () => {
+    if (!tracking) return;
+    const wasDragging = dragging;
+    tracking = false;
+    dragging = false;
+    if (!wasDragging) return;
+
+    clearDragStyles();
+
+    const shouldOpen =
+      velocity > VELOCITY_THRESHOLD
+        ? true
+        : velocity < -VELOCITY_THRESHOLD
+          ? false
+          : currentProgress >= SNAP_OPEN_RATIO;
+
+    if (shouldOpen) openSidebar();
+    else closeSidebar();
+  };
+
+  document.addEventListener('touchend', finishGesture, { passive: true, capture: true });
+  document.addEventListener('touchcancel', finishGesture, { passive: true, capture: true });
+})();
+
 // Sidebar Tabs
 document.querySelectorAll<HTMLButtonElement>('.sidebar-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
