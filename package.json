@@ -1,0 +1,28 @@
+{
+  "name": "medipics",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MediPics — Medizinischer Bild- & 3D-Viewer (PWA, E2EE Cloud-Tresor auf Cloudflare)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "icons": "node scripts/generate-icons.mjs",
+    "deploy": "npm.cmd run build && npx.cmd wrangler deploy"
+  },
+  "dependencies": {
+    "dicom-parser": "^1.8.21",
+    "jpeg-lossless-decoder-js": "^2.1.2",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7",
+    "wrangler": "^4.177.0"
+  }
+}

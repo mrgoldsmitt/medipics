@@ -1,0 +1,21 @@
+name = "medipics"
+main = "worker/index.js"
+compatibility_date = "2026-04-01"
+
+routes = [
+  { pattern = "medipics.mrgoldsmitt.work", custom_domain = true }
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "medipics-db"
+database_id = "983311d8-e2cf-4c84-9487-5907f4111018"
+
+[[r2_buckets]]
+binding = "VAULT"
+bucket_name = "medipics-vault"

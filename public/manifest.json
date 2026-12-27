@@ -1,0 +1,39 @@
+{
+  "name": "MediPics — Medizinischer Bild- & 3D-Viewer",
+  "short_name": "MediPics",
+  "description": "Mobile-first medizinischer DICOM-, 2D-, MPR- und 3D-Viewer mit Ende-zu-Ende-verschlüsseltem Cloud-Tresor.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["medical", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/assets/icon-dark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-dark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/icon-dark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-dark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
