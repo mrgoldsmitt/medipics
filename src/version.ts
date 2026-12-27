@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.0.2';
+export const APP_VERSION = '1.0.3';
 export const APP_NAME = 'MediPics';
 export const APP_DOMAIN = 'medipics.mrgoldsmitt.work';
 
@@ -11,6 +11,16 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.0.3',
+    date: '2026-12-27',
+    title: 'Changelog als Modal über die Versionsnummer',
+    tag: 'Design',
+    changes: [
+      'Der obere Tab „Log“ wurde aus der Seitenleiste entfernt; die Navigation umfasst nun die 3 Bereiche Ordner, Tools und Tresor.',
+      'Ein Klick auf die Versionsnummer unten im Footer der Seitenleiste öffnet den Changelog nun übersichtlich als Modal.',
+    ],
+  },
   {
     version: '1.0.2',
     date: '2026-12-27',

@@ -208,7 +208,7 @@ function initStaticUi(): void {
     presetWrap.appendChild(btn);
   }
 
-  // Render Changelog in sidebar
+  // Render Changelog in modal
   const cl = $('changelog-list');
   cl.replaceChildren();
   for (const entry of CHANGELOG) {
@@ -248,6 +248,10 @@ function initStaticUi(): void {
     dlg.addEventListener('close', () => {
       dlg.returnValue = '';
     });
+  });
+
+  $('sidebar-version').addEventListener('click', () => {
+    ($('dialog-changelog') as HTMLDialogElement).showModal();
   });
 
   // Close buttons for dialogs

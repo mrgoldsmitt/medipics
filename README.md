@@ -22,7 +22,7 @@ Mobile-first, dark-mode, installierbare PWA zum Öffnen und Verwalten medizinisc
   - Paralleler Massenupload per Datei-/Ordnerauswahl oder Drag-and-Drop inkl. Unterordner und optionaler automatischer DICOM-Seriengruppierung.
 - **PWA & Design**
   - Dark Mode im Stil von [mrgoldsmitt.work](https://mrgoldsmitt.work), schwarzes Logo, Offline-App-Shell (Service Worker schließt `/api/*` strikt aus).
-  - Seitenleiste mit 4 Bereichen: **Ordner**, **Tools**, **Tresor** und **Log** (Versionierung & Changelog).
+  - Seitenleiste mit 3 Bereichen: **Ordner**, **Tools** und **Tresor**. Der **Changelog** öffnet sich als Modal per Klick auf die Versionsnummer unten in der Seitenleiste.
 
 ## Entwicklung & Befehle
 

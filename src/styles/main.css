@@ -344,7 +344,7 @@ a:focus-visible {
 
 .sidebar-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-bottom: 1px solid var(--border-color);
   background: #0B0B0B;
 }
@@ -706,7 +706,7 @@ a:focus-visible {
   border-radius: var(--radius-sm);
 }
 
-/* Changelog Timeline inside Sidebar */
+/* Changelog Timeline inside Modal */
 .changelog-entry {
   background: var(--surface-subtle);
   border: 1px solid var(--border-color);

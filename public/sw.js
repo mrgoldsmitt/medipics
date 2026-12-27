@@ -1,6 +1,6 @@
 // MediPics Service Worker — App Shell only!
 // NEVER caches /api/* requests, auth responses, or encrypted/decrypted medical files.
-const CACHE_NAME = 'medipics-shell-v1.0.2';
+const CACHE_NAME = 'medipics-shell-v1.0.3';
 const SHELL_ASSETS = [
   '/',
   '/manifest.json',
