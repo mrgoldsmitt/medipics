@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const APP_NAME = 'MediPics';
 export const APP_DOMAIN = 'medipics.mrgoldsmitt.work';
 
@@ -11,6 +11,17 @@ export interface ChangelogEntry {
 }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: '1.0.1',
+    date: '2026-12-27',
+    title: 'PWA Safe-Area-Korrektur (iOS Statusleiste)',
+    tag: 'Design',
+    changes: [
+      'Oberen Safe-Area-Abstand (env(safe-area-inset-top)) für Header, Seitenleiste, Backdrop und Toasts ergänzt, damit die obere Leiste in der installierten iOS-PWA nicht mehr unter der Statusleiste / Dynamic Island liegt.',
+      'iOS-Statusleisten-Stil von black-translucent auf black umgestellt für einen klaren schwarzen Hintergrund im Standalone-Modus.',
+      'Service-Worker-Cache auf medipics-shell-v1.0.1 aktualisiert.',
+    ],
+  },
   {
     version: '1.0.0',
     date: '2026-12-27',

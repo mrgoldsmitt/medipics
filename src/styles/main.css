@@ -37,6 +37,8 @@
   --success-color: #2ECC71;
 
   --header-h: 56px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --header-total: calc(var(--header-h) + var(--safe-top));
   --sidebar-w: 320px;
   --bottombar-h: 64px;
   --radius-sm: 0.5rem;
@@ -124,7 +126,7 @@ a:focus-visible {
 /* App Shell */
 .app-shell {
   display: grid;
-  grid-template-rows: var(--header-h) 1fr;
+  grid-template-rows: var(--header-total) 1fr;
   height: 100vh;
   height: 100dvh;
   width: 100%;
@@ -133,8 +135,8 @@ a:focus-visible {
 
 /* Top Header */
 .app-header {
-  height: var(--header-h);
-  padding: 0 max(0.75rem, env(safe-area-inset-right, 0px)) 0 max(0.75rem, env(safe-area-inset-left, 0px));
+  height: var(--header-total);
+  padding: var(--safe-top) max(0.75rem, env(safe-area-inset-right, 0px)) 0 max(0.75rem, env(safe-area-inset-left, 0px));
   background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -290,7 +292,7 @@ a:focus-visible {
 /* Sidebar (Mobile Slide-Over Drawer / Desktop Docked) */
 .sidebar-backdrop {
   position: fixed;
-  inset: var(--header-h) 0 0 0;
+  inset: var(--header-total) 0 0 0;
   background: var(--overlay-bg);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -309,7 +311,7 @@ a:focus-visible {
 
 .sidebar {
   position: fixed;
-  top: var(--header-h);
+  top: var(--header-total);
   left: 0;
   bottom: 0;
   width: min(var(--sidebar-w), 88dvw);
@@ -1018,7 +1020,7 @@ a:focus-visible {
 /* Toast Notifications */
 .toast-container {
   position: fixed;
-  top: calc(var(--header-h) + 0.75rem);
+  top: calc(var(--header-total) + 0.75rem);
   right: 0.75rem;
   display: flex;
   flex-direction: column;
